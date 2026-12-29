@@ -4,7 +4,7 @@ export const BLOGS = [
     "slug": "home-service-website-cost",
     "title": "How Much Does a Website Cost for a US Home-Service Business in 2027?",
     "category": "Website Pricing",
-    "icon": "💰",
+    "icon": "wallet",
     "date": "December 2026",
     "readTime": "5 min read",
     "metaTitle": "Home Service Website Cost in 2027: Real Price Guide",
@@ -17,16 +17,13 @@ export const BLOGS = [
       },
       {
         "type": "paragraph",
-        "text": "Let's take a look at the real costs of website development so that you could make an informed decision."
+        "text": "Let's take a look at the real costs of website development so you can make an informed decision."
       },
       {
         "type": "heading",
         "text": "What Affects the Cost of a Home Service Website?"
       },
-      {
-        "type": "paragraph",
-        "text": "Let's take a look at the real costs of website development so that you could make an informed decision."
-      },
+      
       {
         "type": "paragraph",
         "text": "The following factors affect the cost of a website:"
@@ -166,7 +163,7 @@ export const BLOGS = [
     "slug": "hvac-local-seo-checklist",
     "title": "Local SEO Checklist for HVAC Companies: Get Into the Google Maps 3-Pack",
     "category": "HVAC · Local SEO",
-    "icon": "❄️",
+    "icon": "sparkles",
     "date": "December 2026",
     "readTime": "6 min read",
     "metaTitle": "HVAC Local SEO Checklist: Get Into Google Maps 3-Pack",
@@ -350,7 +347,7 @@ export const BLOGS = [
     "slug": "plumbing-website-design-tips",
     "title": "7 Reasons Your Plumbing Website Isn't Getting Calls (And How to Fix Each)",
     "category": "Plumbing · Conversion",
-    "icon": "🔧",
+    "icon": "code",
     "date": "December 2026",
     "readTime": "6 min read",
     "metaTitle": "7 Reasons Your Plumbing Website Isn't Getting Calls",
@@ -532,7 +529,7 @@ export const BLOGS = [
     "slug": "dental-website-design-tips",
     "title": "Dental Website Design: 9 Things Patients Check Before They Book",
     "category": "Dental · Web Design",
-    "icon": "🦷",
+    "icon": "health",
     "date": "December 2026",
     "readTime": "6 min read",
     "metaTitle": "Dental Website Design: 9 Things Patients Check Before Booking",
@@ -713,7 +710,7 @@ export const BLOGS = [
     "slug": "google-business-profile-optimization",
     "title": "Google Business Profile Optimization: The Complete 2027 Guide for Local Businesses",
     "category": "Local SEO · GBP",
-    "icon": "📍",
+    "icon": "pin",
     "date": "December 2026",
     "readTime": "5 min read",
     "metaTitle": "Google Business Profile Optimization: Complete 2027 Guide",
@@ -882,7 +879,7 @@ export const BLOGS = [
     "slug": "does-my-small-business-need-a-website",
     "title": "Website vs Facebook Page: What Does a Small Business Actually Need?",
     "category": "Small Business Strategy",
-    "icon": "🌐",
+    "icon": "globe",
     "date": "December 2026",
     "readTime": "5 min read",
     "metaTitle": "Does My Small Business Need a Website? Website vs Facebook",
@@ -1035,7 +1032,7 @@ export const BLOGS = [
     "slug": "how-to-get-more-google-reviews",
     "title": "How to Get More Google Reviews for Your Local Business (Without Breaking the Rules)",
     "category": "Local SEO · Reviews",
-    "icon": "⭐",
+    "icon": "sparkles",
     "date": "December 2026",
     "readTime": "5 min read",
     "metaTitle": "How to Get More Google Reviews for Your Local Business",
@@ -1200,174 +1197,12 @@ export const BLOGS = [
       }
     ]
   },
-  {
-    "slug": "med-spa-marketing-basics",
-    "title": "Med Spa Marketing Basics: The Website + Local SEO Playbook",
-    "category": "Med Spa · Marketing",
-    "icon": "✨",
-    "date": "December 2026",
-    "readTime": "6 min read",
-    "metaTitle": "Med Spa Marketing Basics: Website + Local SEO Playbook",
-    "metaDescription": "Learn med spa marketing basics, including website design, treatment pages, Google Business Profile, reviews, and local SEO strategies.",
-    "excerpt": "How to pair a booking-first website, individual treatment pages, compliant offers, and local SEO to attract more qualified med spa clients.",
-    "blocks": [
-      {
-        "type": "paragraph",
-        "text": "As well as providing quality treatments, med spa owners also need to ensure that people can easily locate their practice and feel confident enough to use their services. Many people use Google to research possible service providers – so having a well presented online presence is key."
-      },
-      {
-        "type": "paragraph",
-        "text": "To assist with this, effective med spa marketing (including a well designed website together with good local SEO) can help to effectively promote your business. Below are seven tips to boost your med spa marketing."
-      },
-      {
-        "type": "heading",
-        "text": "1. Design Your Website Around Appointment Booking"
-      },
-      {
-        "type": "paragraph",
-        "text": "Ensure that visitors can easily access information relating to your services and contact details – and then book appointments. Include ‘Book Now’ and contact details on your website."
-      },
-      {
-        "type": "paragraph",
-        "text": "Ensure that your site is suitable for accessing using mobile devices."
-      },
-      {
-        "type": "heading",
-        "text": "2. Create Separate Pages for Each Treatment"
-      },
-      {
-        "type": "paragraph",
-        "text": "Often rather than searching for ‘med spas’, people search for specific treatments provided by medical spas."
-      },
-      {
-        "type": "paragraph",
-        "text": "Establish dedicated web pages for each of your treatments (for instance facials and laser amongst others). Clearly outline what each service involves and detail who may benefit from particular treatments. Address frequently asked questions in relation to your services."
-      },
-      {
-        "type": "paragraph",
-        "text": "Ensure that appropriate keywords are included in the titles and content of your web pages to support effective local SEO."
-      },
-      {
-        "type": "heading",
-        "text": "3. Add Before-and-After Photos with Proper Consent"
-      },
-      {
-        "type": "paragraph",
-        "text": "Images showing before and after treatment can assist potential clients to recognise the treatments available at your med spa."
-      },
-      {
-        "type": "paragraph",
-        "text": "Always obtain permission from patients to display their images (never alter images to exaggerate outcomes). Whilst everyone can experience treatments differently, it is important to truthfully convey the results obtained from treatment"
-      },
-      {
-        "type": "heading",
-        "text": "4. Optimize Your Google Business Profile"
-      },
-      {
-        "type": "paragraph",
-        "text": "Potential clients use Google to search for local medical spas."
-      },
-      {
-        "type": "paragraph",
-        "text": "Enter accurate details including your business name, phone number, address and website. Also add suitable business categories. Upload photographs of your practice. Continually update details of the treatments offered."
-      },
-      {
-        "type": "heading",
-        "text": "5. Build Trust with Reviews and Professional Credentials"
-      },
-      {
-        "type": "paragraph",
-        "text": "Prior to making use of any med spa, many people research both client reviews and details regarding practitioners’ experience to assess whether they wish to use a particular practice."
-      },
-      {
-        "type": "paragraph",
-        "text": "Clearly present authentic client reviews. Provide accurate details of staff – including their qualifications, and any certifications. Also outline any procedures that are undertaken to ensure safe practice. Never use made-up reviews."
-      },
-      {
-        "type": "heading",
-        "text": "6. Promote Offers Without Making Misleading Claims"
-      },
-      {
-        "type": "paragraph",
-        "text": "Advertising can be used to help gain new customers. Always check that any adverts produced are accurate."
-      },
-      {
-        "type": "paragraph",
-        "text": "Whilst advertising time-limited offers and promotions is acceptable, avoid advertising promises of particular outcomes. Don’t also make untrue claims about the effect of treatments (both before and after). Follow both general advertising rules and any site specific rules (for example Google)."
-      },
-      {
-        "type": "heading",
-        "text": "7. How to Market Your Med Spa?"
-      },
-      {
-        "type": "paragraph",
-        "text": "Ensure that people can easily find your med spa online. Further build trust with patients and keep in touch with them. Firstly create a nice looking web site containing information about (and comments relating to) the services offered at your practice. Optimise your Google Business entry so that local people can easily search for and identify your med spa when looking for medical spas. Social media can also be used to share information about your practice. Other ways of gaining new customers include using Google advertising and good local search engine optimisation. As noted above, particularly focus on building good relationships with current patients – to encourage them to continue to use your practice. Good service is key in helping to achieve this."
-      },
-      {
-        "type": "heading",
-        "text": "8. Is Medspa Marketing Masters Legit?"
-      },
-      {
-        "type": "paragraph",
-        "text": "MedSpa Marketing Masters provides services to help medical spas to both promote and book in new customers for their business. Rather than paying a monthly subscription to a marketing business, this company proposes that clients pay them for every new customer that they successfully book in on behalf of clients. Once again, check for yourself (and don’t just take at face value) what services a company such as this offers. Find out from other clients (if possible) about their experience of working with the company. Obtain clear information on pricing arrangements. Request to view data showing how successful the company has been at promoting your practice (and hence securing new customers). Fully understand what (if any) support the company provides for clients where potential customers do not (and do not pay to) become actual customers for your practice."
-      },
-      {
-        "type": "heading",
-        "text": "9. How Much Do Med Spas Spend on Advertising?"
-      },
-      {
-        "type": "paragraph",
-        "text": "Advertising expenditure varies between different medical spas according to factors such as practice size, geographical area and targets for business expansion. Established medical spas typically spend between 7% and 10% of their turnover on marketing. Newer medical spas may need to spend more to attract initial new clients. For instance, a practice with a monthly turnover of $50,000 could spend between $3,500 and $5,000 on marketing. Again, costs associated with advertising (and payments to any marketing agency) may be separate. Monitor the numbers of new clients that utilise your services – alongside analysing your practice’s income – to assess whether your marketing expenditure is effective."
-      },
-      {
-        "type": "heading",
-        "text": "10. Do Med Spa Owners Make Good Money?"
-      },
-      {
-        "type": "paragraph",
-        "text": "Medical spa owners can earn good incomes – provided their practice is well managed. Income is generated from selling a range of medical aesthetic treatments such as botox, fillers and laser therapy (amongst others). Alongside covering running costs such as rent, wages (for employees), consumables and insurance, practice owners must pay for marketing (amongst other things). According to figures collated by the American Med Spa Association for 2026, average turnover per medical spa location is in excess of $1 million. However, as noted above, turnover does not necessarily equate to owners’ profits – i.e. money that they take home."
-      },
-      {
-        "type": "heading",
-        "text": "11. Follow a Simple Monthly Content Schedule"
-      },
-      {
-        "type": "paragraph",
-        "text": "Maintain a regularly updated website and use social media to further support your online presence."
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          "Week 1:publish a helpful article relating to one of your services.",
-          "Week 2: post practice related images and information.",
-          "Week 3: provide answers to commonly asked questions relating to your services.",
-          "Week 4: post information relating to one of your services or provide useful beauty advice."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Grow Your Med Spa Business with THV Technologies"
-      },
-      {
-        "type": "paragraph",
-        "text": "Efficient marketing (both online and via good local SEO) can help to effectively promote your medical spa. Ensure that your website allows easy appointment booking and provides helpful information for clients. Also display genuine client reviews to help to establish client confidence in your practice.."
-      },
-      {
-        "type": "paragraph",
-        "text": "At THV Technologies, we can design professionally presented websites to support medical spa businesses to effectively market themselves."
-      },
-      {
-        "type": "paragraph",
-        "text": "Find out more about our <a href=\"/services/website-design\">Website Design Services</a> and read our article – <a href=\"/blogs/dental-website-design-tips\">Dental Website Design: 9 Things Patients Check Before They Book</a> – to discover how to create an effective website which supports client confidence in your practice."
-      }
-    ]
-  },
+
   {
     "slug": "wordpress-vs-wix-vs-custom-website",
     "title": "WordPress vs Wix vs Custom Website: Which Is Right for Your Small Business?",
     "category": "Platform Comparison",
-    "icon": "⚖️",
+    "icon": "layers",
     "date": "December 2026",
     "readTime": "6 min read",
     "metaTitle": "WordPress vs Wix vs Custom Website: Which Is Best?",
@@ -1566,7 +1401,7 @@ export const BLOGS = [
     "slug": "how-long-does-seo-take",
     "title": "How Long Does SEO Take to Work for a Local Business? An Honest Timeline",
     "category": "SEO Strategy",
-    "icon": "⏱️",
+    "icon": "bolt",
     "date": "December 2026",
     "readTime": "5 min read",
     "metaTitle": "How Long Does SEO Take for a Local Business? Honest Timeline",

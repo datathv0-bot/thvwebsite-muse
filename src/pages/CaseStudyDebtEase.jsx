@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
 
 export default function CaseStudyDebtEase() {
-  usePageTitle('DebtEase Relief Case Study – THV Technologies')
+  usePageTitle('DebtEase Relief Case Study | THV Technologies')
   return (
     <main style={{ paddingTop: 110 }}>
       <section className="section">
@@ -38,10 +38,10 @@ export default function CaseStudyDebtEase() {
               </p>
             </div>
             <div className="card">
-              <h3>Status &amp; Metrics</h3>
+              <h3>Deliverables</h3>
               <p style={{ color: 'var(--mute)' }}>
-                Live at debteaserelif.com. Detailed conversion metrics and client quote can be published here once
-                formal client permission is confirmed.
+                Live at debteaserelif.com. Scope delivered: responsive marketing pages, interactive savings
+                calculator, multi-step qualification form, click-to-call CTAs and analytics-ready thank-you flow.
               </p>
             </div>
           </div>

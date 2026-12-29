@@ -31,25 +31,25 @@ export const ABOUT_CARDS = [
 ]
 
 export const SERVICES = [
-  { slug: 'website-design', icon: '✨', title: 'Website Design', text: 'Conversion-focused, mobile-first website design built to turn visitors into calls and bookings.' },
-  { slug: 'local-seo', icon: '📍', title: 'Local SEO Services', text: 'Google Business Profile optimization, Maps 3-Pack rankings, local citations and service-area SEO.' },
-  { slug: 'website-development', icon: '🌐', title: 'Website Development', text: 'Fast, responsive business websites, e-commerce stores and CMS-driven sites.' },
-  { slug: 'web-app-development', icon: '💻', title: 'Web App Development', text: 'Custom dashboards, SaaS platforms, portals and admin systems built to scale.' },
-  { slug: 'mobile-app-development', icon: '📱', title: 'Mobile App Development', text: 'Native and cross-platform apps for Android and iOS with smooth UX.' },
-  { slug: 'ui-ux-design', icon: '🎨', title: 'UI/UX Design', text: 'Research-led wireframes, prototypes and polished interfaces users love.' },
-  { slug: 'digital-marketing', icon: '📈', title: 'Digital Marketing', text: 'SEO, social media, Google & Meta ads and content to drive qualified leads.' },
-  { slug: 'ai-custom-software', icon: '🧠', title: 'AI & Custom Software', text: 'Automation, chatbots, ML features, APIs and integrations tailored to you.' },
-  { slug: 'branding-graphics', icon: '🖌️', title: 'Branding & Graphics', text: 'Logos, brand identity, banners, social creatives and motion graphics.' },
-  { slug: 'qa-support-maintenance', icon: '🛡️', title: 'QA, Support & Maintenance', text: 'Testing, performance tuning, security updates and 24/7 support options.' },
+  { slug: 'website-design', icon: 'sparkles', title: 'Website Design', text: 'Conversion-focused, mobile-first website design built to turn visitors into calls and bookings.' },
+  { slug: 'local-seo', icon: 'pin', title: 'Local SEO Services', text: 'Google Business Profile optimization, Maps 3-Pack rankings, local citations and service-area SEO.' },
+  { slug: 'website-development', icon: 'globe', title: 'Website Development', text: 'Fast, responsive business websites, e-commerce stores and CMS-driven sites.' },
+  { slug: 'web-app-development', icon: 'code', title: 'Web App Development', text: 'Custom dashboards, SaaS platforms, portals and admin systems built to scale.' },
+  { slug: 'mobile-app-development', icon: 'phone', title: 'Mobile App Development', text: 'Native and cross-platform apps for Android and iOS with smooth UX.' },
+  { slug: 'ui-ux-design', icon: 'palette', title: 'UI/UX Design', text: 'Research-led wireframes, prototypes and polished interfaces users love.' },
+  { slug: 'digital-marketing', icon: 'chart', title: 'Digital Marketing', text: 'SEO, social media, Google & Meta ads and content to drive qualified leads.' },
+  { slug: 'ai-custom-software', icon: 'cpu', title: 'AI & Custom Software', text: 'Automation, chatbots, ML features, APIs and integrations tailored to you.' },
+  { slug: 'branding-graphics', icon: 'brush', title: 'Branding & Graphics', text: 'Logos, brand identity, banners, social creatives and motion graphics.' },
+  { slug: 'qa-support-maintenance', icon: 'shield', title: 'QA, Support & Maintenance', text: 'Testing, performance tuning, security updates and 24/7 support options.' },
 ]
 
 export const WHY_US = [
-  { icon: '⚡', title: 'Fast, Agile Delivery', text: 'Two-week sprints with working demos, so you see progress early and can adjust direction anytime.' },
-  { icon: '🔒', title: 'Security First', text: 'Secure authentication, encrypted data, OWASP-aligned practices and regular dependency audits.' },
-  { icon: '📐', title: 'Scalable Architecture', text: 'Cloud-ready, modular systems that handle ten users today and ten million tomorrow.' },
-  { icon: '💬', title: 'Transparent Communication', text: 'Dedicated project manager, shared task board and weekly reports — no black boxes.' },
-  { icon: '💰', title: 'Value-Driven Pricing', text: 'Clear milestones and fair quotes with no hidden charges. You pay for outcomes, not hours wasted.' },
-  { icon: '🤝', title: 'Long-Term Partnership', text: 'Ongoing support, upgrades and growth marketing long after launch day.' },
+  { icon: 'bolt', title: 'Fast, Agile Delivery', text: 'Two-week sprints with working demos, so you see progress early and can adjust direction anytime.' },
+  { icon: 'lock', title: 'Security First', text: 'Secure authentication, encrypted data, OWASP-aligned practices and regular dependency audits.' },
+  { icon: 'layers', title: 'Scalable Architecture', text: 'Cloud-ready, modular systems that handle ten users today and ten million tomorrow.' },
+  { icon: 'chat', title: 'Transparent Communication', text: 'Dedicated project manager, shared task board and weekly reports — no black boxes.' },
+  { icon: 'wallet', title: 'Value-Driven Pricing', text: 'Clear milestones and fair quotes with no hidden charges. You pay for outcomes, not hours wasted.' },
+  { icon: 'handshake', title: 'Long-Term Partnership', text: 'Ongoing support, upgrades and growth marketing long after launch day.' },
 ]
 
 export const PORTFOLIO = [
@@ -77,7 +77,13 @@ export const PROCESS = [
   { no: '04', title: 'Launch & Grow', text: 'Deployment, marketing support and ongoing improvements.' },
 ]
 
-export const INDUSTRIES = ['🏦 Finance', '🛍️ Retail & E-commerce', '🏥 Healthcare', '🎓 Education', '🏠 Real Estate', '✈️ Travel', '🎬 Entertainment', '⚡ Energy', '📡 Telecom', '🏛️ Government']
+export const INDUSTRIES = [
+  { icon: 'bank', label: 'Finance' }, { icon: 'bag', label: 'Retail & E-commerce' },
+  { icon: 'health', label: 'Healthcare' }, { icon: 'book', label: 'Education' },
+  { icon: 'home', label: 'Real Estate' }, { icon: 'plane', label: 'Travel' },
+  { icon: 'film', label: 'Entertainment' }, { icon: 'energy', label: 'Energy' },
+  { icon: 'signal', label: 'Telecom' }, { icon: 'landmark', label: 'Government' },
+]
 
 export const PLANS = [
   {
@@ -121,7 +127,7 @@ export const PLANS = [
     cadence: 'monthly retainer',
     tagline: 'Ongoing local SEO, landing pages & full-stack engineering',
     cta: 'Talk to Us',
-    to: '/audit',
+    to: { pathname: '/', hash: '#contact' },
     ghost: true,
     features: [
       'Monthly local SEO & Google Business optimization',
@@ -154,7 +160,7 @@ export const TESTIMONIALS = [
     meta: 'Live work · Buzznest Media (India)',
   },
   {
-    category: 'Local Services & Dental Practices',
+    category: 'Local Services & Dental',
     title: 'Local SEO & Booking Flows',
     text: 'Mobile-first service pages, Google Business Profile setup, online booking, and clean analytics with full code ownership from day one.',
     meta: 'US EST / CST overlap available',
@@ -162,8 +168,8 @@ export const TESTIMONIALS = [
 ]
 
 export const FAQS = [
-  { q: 'How long does a typical project take?', a: 'Business websites usually take 2–4 weeks; web and mobile apps take 2–4 months depending on scope. We share a clear timeline after discovery.' },
-  { q: 'How much does it cost?', a: "Pricing depends on features and complexity. Send us your requirements and we'll provide a detailed, fixed or milestone-based quote." },
+  { q: 'How long does a typical project take?', a: 'Starter websites typically launch in about 14 days. Larger Growth builds usually take 2–4 weeks, and web or mobile apps 2–4 months depending on scope. We share a clear timeline after discovery.' },
+  { q: 'How much does it cost?', a: 'Our published packages are the Starter Website at $799 and the Growth Website at $1,499 (India: ₹9,999 / ₹19,999; UK: £649 / £1,199). Final pricing depends on scope, and we confirm a fixed or milestone-based quote before starting.' },
   { q: 'Do you provide support after launch?', a: 'Yes. We offer maintenance plans covering updates, bug fixes, security and performance monitoring.' },
   { q: 'Will I own the source code?', a: 'Absolutely. Once the project is paid for, all code and assets are yours.' },
   { q: 'Can you work with our existing product?', a: 'Yes — we can audit, redesign, extend or take over maintenance of existing websites and apps.' },

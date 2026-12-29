@@ -6,18 +6,19 @@ import { useCurrency } from '../../hooks/useCurrency'
 
 function getRegionHeading(countryCode) {
   if (countryCode === 'IN') return 'Built for Indian service businesses'
-  if (countryCode === 'AE') return 'Built for UAE service businesses'
+  if (countryCode === 'GB') return 'Built for UK trades & dental practices'
   if (countryCode === 'US') return 'Built for US service businesses'
   return 'Built for growing service businesses'
 }
 
-export default function Pricing() {
+export default function Pricing({ headingLevel = 2 }) {
   const { currency, countryCode, formatFromUsd } = useCurrency()
 
   return (
     <section className="section" id="pricing">
       <div className="container">
         <SectionHead
+          headingLevel={headingLevel}
           eyebrow={`Transparent ${currency} pricing`}
           title={getRegionHeading(countryCode)}
           text={`Clear, fixed-scope ${currency} packages with zero hidden fees. Start with a free 15-minute website & local SEO audit.`}
@@ -29,7 +30,7 @@ export default function Pricing() {
               <Reveal as="article" className={`card plan${p.featured ? ' featured' : ''}`} key={p.name}>
                 {p.featured && <span className="badge">Most popular</span>}
                 <h3>{p.name}</h3>
-                <p className="price" style={{ fontSize: '2rem', fontWeight: 700, margin: '8px 0 4px', fontFamily: '"Space Grotesk", sans-serif' }}>
+                <p className="price" style={{ fontSize: '2rem', fontWeight: 700, margin: '8px 0 4px', fontFamily: '"Space Grotesk", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
                   {displayPrice} <small style={{ fontSize: '.85rem', fontWeight: 500, color: 'var(--mute)' }}>/ {p.cadence}</small>
                 </p>
                 <p className="tagline">{p.tagline}</p>
@@ -49,7 +50,7 @@ export default function Pricing() {
           <Reveal as="article" className="card plan featured" style={{ marginTop: 28, textAlign: 'left' }}>
             <span className="badge">Limited founding offer</span>
             <h3>30-Day Ads Launch Offer</h3>
-            <p className="price" style={{ fontSize: '2rem', fontWeight: 700, margin: '8px 0 4px', fontFamily: '"Space Grotesk", sans-serif' }}>
+            <p className="price" style={{ fontSize: '2rem', fontWeight: 700, margin: '8px 0 4px', fontFamily: '"Space Grotesk", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
               ₹9,999 <small style={{ fontSize: '.85rem', fontWeight: 500, color: 'var(--mute)' }}>/ first month</small>
             </p>
             <p className="tagline">One month of ads management to launch and test your first campaign — then decide.</p>

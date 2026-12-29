@@ -4,6 +4,7 @@ import SectionHead from '../components/SectionHead'
 import NotFound from './NotFound'
 import usePageTitle from '../hooks/usePageTitle'
 import { getServiceBySlug, SERVICE_DETAILS } from '../data/services'
+import Icon from '../components/Icon'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
@@ -11,8 +12,8 @@ export default function ServiceDetail() {
 
   usePageTitle(
     service
-      ? `${service.title} – THV Technologies`
-      : 'Service not found – THV Technologies'
+      ? `${service.title} | THV Technologies`
+      : 'Service not found | THV Technologies'
   )
 
   if (!service) {
@@ -36,7 +37,7 @@ export default function ServiceDetail() {
           </nav>
 
           <div className="svc-hero__head">
-            <div className="ico svc-hero__ico" aria-hidden="true">{service.icon}</div>
+            <div className="ico svc-hero__ico" aria-hidden="true"><Icon name={service.icon} size={30} /></div>
             <div>
               <span className="eyebrow">{service.eyebrow}</span>
               <h1>
@@ -171,7 +172,7 @@ export default function ServiceDetail() {
                 className="card card--link"
                 key={item.slug}
               >
-                <div className="ico">{item.icon}</div>
+                <div className="ico" aria-hidden="true"><Icon name={item.icon} /></div>
                 <h3>{item.title}</h3>
                 <p>{item.tagline}</p>
                 <span className="card__more">Explore service <span aria-hidden="true">→</span></span>

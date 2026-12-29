@@ -19,7 +19,8 @@ export default function useReveal(threshold = 0.12) {
       { threshold },
     )
     io.observe(el)
-    return () => io.disconnect()
+    const safety = setTimeout(() => setShown(true), 2500)
+    return () => { io.disconnect(); clearTimeout(safety) }
   }, [threshold])
 
   return [ref, shown]

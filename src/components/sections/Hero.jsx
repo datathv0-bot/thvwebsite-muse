@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import useTyped from '../../hooks/useTyped'
+import { useCurrency } from '../../hooks/useCurrency'
 import { STATS, TYPED_WORDS } from '../../data/site'
+import Icon from '../Icon'
 
 function Stat({ value, label }) {
   return (
@@ -12,26 +14,27 @@ function Stat({ value, label }) {
 }
 
 export default function Hero() {
-  const word = useTyped(TYPED_WORDS)
+  const { text: word, visible } = useTyped(TYPED_WORDS)
+  const { currency } = useCurrency()
   return (
     <section className="hero" id="home">
       <div className="blob b1"></div>
       <div className="blob b2"></div>
       <div className="container hero__in">
         <div className="hero__text">
-          <span className="pill">🇺🇸 Websites &amp; Local SEO for US Service Businesses</span>
-          <h1>
-            High-converting websites &amp; local SEO for <span className="grad">{word}</span>
-            <br />
+          <span className="pill"><Icon name="flag" size={15} /> Websites &amp; Local SEO for Service Businesses</span>
+          <h1 className="hero__h1">
+            High-converting websites &amp; local SEO for{' '}
+            <span className={`grad hero__phrase${visible ? ' is-visible' : ''}`}>{word}</span>
             built to book more calls.
           </h1>
           <p>
-            THV Technologies helps US home-service companies and dental practices rank higher on Google Maps, turn
+            THV Technologies helps home-service companies and dental practices rank higher on Google Maps, turn
             visitors into booked appointments, and launch fast, custom-built websites.
           </p>
           <div className="hero__cta">
             <Link to="/audit" className="btn">Get a Free Site Audit</Link>
-            <Link to="/pricing" className="btn btn--ghost">See USD Pricing →</Link>
+            <Link to="/pricing" className="btn btn--ghost">See {currency} Pricing →</Link>
           </div>
           <div className="trust">
             {STATS.map((s) => (
@@ -48,15 +51,15 @@ export default function Hero() {
                 {'\n  '}<span className="c3">type</span>: <span className="c4">"Web + Mobile"</span>,
                 {'\n  '}<span className="c3">design</span>: <span className="c4">"UI/UX first"</span>,
                 {'\n  '}<span className="c3">quality</span>: <span className="c4">"Tested"</span>,
-                {'\n  '}<span className="c3">launch</span>: <span className="c4">"On time 🚀"</span>
+                {'\n  '}<span className="c3">launch</span>: <span className="c4">"On time"</span>
                 {'\n};\n\n'}
                 <span className="c1">await</span> THV.<span className="c2">build</span>(project);
               </code>
             </pre>
           </div>
-          <div className="float f1">📱 Mobile Apps</div>
-          <div className="float f2">🎨 UI/UX Design</div>
-          <div className="float f3">📈 SEO Growth</div>
+          <div className="float f1"><Icon name="phone" size={16} /> Mobile Apps</div>
+          <div className="float f2"><Icon name="palette" size={16} /> UI/UX Design</div>
+          <div className="float f3"><Icon name="chart" size={16} /> SEO Growth</div>
         </div>
       </div>
     </section>

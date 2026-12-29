@@ -12,6 +12,9 @@ const PAGES = [
   { path: '/audit', changefreq: 'monthly', priority: '0.9' },
   { path: '/blogs', changefreq: 'weekly', priority: '0.8' },
   { path: '/case-studies/debtease-relief', changefreq: 'monthly', priority: '0.7' },
+  { path: '/usa', changefreq: 'monthly', priority: '0.9' },
+  { path: '/uk', changefreq: 'monthly', priority: '0.9' },
+  { path: '/india', changefreq: 'monthly', priority: '0.9' },
   ...Object.keys(SERVICE_DETAILS).map((slug) => ({
     path: `/services/${slug}`,
     changefreq: 'monthly',

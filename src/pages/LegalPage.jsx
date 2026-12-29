@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, UPDATED, legalPages } from '../data/legal'
 
 export default function LegalPage({ slug }) {
   const page = legalPages[slug]
-  usePageTitle(page ? `${page.title} – THV Technologies` : 'THV Technologies')
+  usePageTitle(page ? `${page.title} | THV Technologies` : 'THV Technologies')
   if (!page) return <Navigate to="/404" replace />
 
   return (

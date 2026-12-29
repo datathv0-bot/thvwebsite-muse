@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
-import { CONTACT, LEGAL_LINKS } from '../data/site'
+import { CONTACT, LEGAL_LINKS, SERVICES } from '../data/site'
+import CountrySwitcher from './CountrySwitcher'
+import Icon from './Icon'
 
 const YEAR = new Date().getFullYear()
 const hashLink = (hash) => ({ pathname: '/', hash: `#${hash}` })
@@ -13,22 +15,19 @@ export default function Footer() {
           <Logo />
           <p>Websites, web apps, mobile apps, UI/UX and digital marketing.</p>
           <ul className="foot__contact">
-            <li>📧 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li>📞 <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-            <li>📍 {CONTACT.address}</li>
+            <li><Icon name="mail" size={16} /> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><Icon name="call" size={16} /> <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+            <li><Icon name="pin" size={16} /> {CONTACT.address}</li>
             {CONTACT.linkedin && (
-              <li>🔗 <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><Icon name="link" size={16} /> <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             )}
           </ul>
         </div>
         <div>
           <h4>Services</h4>
-          <Link to="/services/website-design">Website Design</Link>
-          <Link to="/services/local-seo">Local SEO Services</Link>
-          <Link to="/services/website-development">Website Development</Link>
-          <Link to="/services/mobile-app-development">Mobile Apps</Link>
-          <Link to="/services/ui-ux-design">UI/UX Design</Link>
-          <Link to="/services/digital-marketing">Digital Marketing</Link>
+          {SERVICES.map((svc) => (
+            <Link key={svc.slug} to={`/services/${svc.slug}`}>{svc.title}</Link>
+          ))}
         </div>
         <div>
           <h4>Company</h4>
@@ -38,6 +37,9 @@ export default function Footer() {
           <Link to="/audit">Free Audit</Link>
           <Link to="/blogs">Blog</Link>
           <Link to={hashLink('contact')}>Contact</Link>
+          <Link to="/usa">USA</Link>
+          <Link to="/uk">UK</Link>
+          <Link to="/india">India</Link>
         </div>
         <div>
           <h4>Legal</h4>
@@ -47,15 +49,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="container copy">
-        © {YEAR} THV Technologies. All rights reserved.
-        <div className="legal-links">
-          {LEGAL_LINKS.map((l, i) => (
-            <span key={l.to}>
-              {i > 0 && ' · '}
-              <Link to={l.to}>{l.label}</Link>
-            </span>
-          ))}
-        </div>
+        <CountrySwitcher id="country-switch-footer" />
+        <p>© {YEAR} THV Technologies. All rights reserved.</p>
       </div>
     </footer>
   )

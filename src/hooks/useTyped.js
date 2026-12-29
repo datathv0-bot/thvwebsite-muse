@@ -1,34 +1,22 @@
 import { useEffect, useState } from 'react'
 
-/** Typewriter effect cycling through `words`. */
-export default function useTyped(words) {
-  const [text, setText] = useState('')
+/** Cycles whole phrases with a fade — never partial/broken fragments. */
+export default function useTyped(words, interval = 2800) {
+  const [index, setIndex] = useState(0)
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    let w = 0
-    let c = 0
-    let deleting = false
-    let timer
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    let fadeTimer
+    const timer = setInterval(() => {
+      setVisible(false)
+      fadeTimer = setTimeout(() => {
+        setIndex((i) => (i + 1) % words.length)
+        setVisible(true)
+      }, 350)
+    }, interval)
+    return () => { clearInterval(timer); clearTimeout(fadeTimer) }
+  }, [words, interval])
 
-    const tick = () => {
-      const word = words[w]
-      setText(word.slice(0, c))
-      if (!deleting && c === word.length) {
-        deleting = true
-        timer = setTimeout(tick, 1400)
-        return
-      }
-      if (deleting && c === 0) {
-        deleting = false
-        w = (w + 1) % words.length
-      }
-      c += deleting ? -1 : 1
-      timer = setTimeout(tick, deleting ? 45 : 90)
-    }
-
-    tick()
-    return () => clearTimeout(timer)
-  }, [words])
-
-  return text
+  return { text: words[index], visible }
 }

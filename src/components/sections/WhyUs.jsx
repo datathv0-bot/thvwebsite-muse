@@ -1,6 +1,7 @@
 import Reveal from '../Reveal'
 import SectionHead from '../SectionHead'
 import { WHY_US } from '../../data/site'
+import Icon from '../Icon'
 
 export default function WhyUs() {
   return (
@@ -14,7 +15,7 @@ export default function WhyUs() {
         <div className="cards three">
           {WHY_US.map((w) => (
             <Reveal as="article" className="card" key={w.title}>
-              <div className="ico">{w.icon}</div>
+              <div className="ico"><Icon name={w.icon} /></div>
               <h3>{w.title}</h3>
               <p>{w.text}</p>
             </Reveal>

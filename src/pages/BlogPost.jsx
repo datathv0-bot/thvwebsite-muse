@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
+import Icon from '../components/Icon'
 import { Link, useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import RichText from '../components/RichText'
 import SectionHead from '../components/SectionHead'
 import NotFound from './NotFound'
 import usePageTitle from '../hooks/usePageTitle'
+import { useCurrency } from '../hooks/useCurrency'
 import { BLOGS, getBlogBySlug } from '../data/blogs'
 
 function renderBlock(block, idx) {
@@ -51,10 +53,11 @@ function renderBlock(block, idx) {
 
 export default function BlogPost() {
   const { slug } = useParams()
+  const { currency } = useCurrency()
   const post = getBlogBySlug(slug)
 
   usePageTitle(
-    post ? `${post.metaTitle} – THV Technologies` : 'Article not found – THV Technologies'
+    post ? `${post.metaTitle} | THV Technologies` : 'Article not found | THV Technologies'
   )
 
   useEffect(() => {
@@ -92,7 +95,7 @@ export default function BlogPost() {
           </nav>
 
           <header className="post-header">
-            <span className="eyebrow">{post.icon} {post.category}</span>
+            <span className="eyebrow">{post.category}</span>
             <h1>{post.title}</h1>
             <p className="post-excerpt">{post.excerpt}</p>
             <div className="post-meta">
@@ -112,7 +115,7 @@ export default function BlogPost() {
             <div>
               <h3>Need help turning this guide into results?</h3>
               <p>
-                Book a free 15-minute website &amp; local SEO audit, or check our transparent USD pricing.
+                Book a free 15-minute website &amp; local SEO audit, or check our transparent {currency} pricing.
               </p>
             </div>
             <div className="post-cta__actions">
@@ -138,7 +141,7 @@ export default function BlogPost() {
                 key={item.slug}
               >
                 <div className="blog-card__top">
-                  <div className="ico blog-card__ico" aria-hidden="true">{item.icon}</div>
+                  <div className="ico blog-card__ico" aria-hidden="true"><Icon name={item.icon} /></div>
                   <span className="blog-card__cat">{item.category}</span>
                 </div>
                 <h2>{item.title}</h2>

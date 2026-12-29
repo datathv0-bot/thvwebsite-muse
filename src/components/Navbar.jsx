@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { NAV_LINKS } from '../data/site'
+import CountrySwitcher from './CountrySwitcher'
 
 export default function Navbar() {
   const [stuck, setStuck] = useState(false)
@@ -19,23 +20,27 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className={`nav${solid ? ' stuck' : ''}`}>
-      <div className="container nav__in">
-        <Logo />
-        <nav className={`menu${open ? ' open' : ''}`}>
-          {NAV_LINKS.map((l) => (
-            <Link key={l.label} to={l.to ?? { pathname: '/', hash: `#${l.hash}` }} onClick={close}>
-              {l.label}
+    <>
+      <header className={`nav${solid ? ' stuck' : ''}`}>
+        <div className="container nav__in">
+          <Logo />
+          <nav className={`menu${open ? ' open' : ''}`}>
+            {NAV_LINKS.map((l) => (
+              <Link key={l.label} to={l.to ?? { pathname: '/', hash: `#${l.hash}` }} onClick={close}>
+                {l.label}
+              </Link>
+            ))}
+            <CountrySwitcher id="country-switch-header" />
+            <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn--sm" onClick={close}>
+              Get a Quote
             </Link>
-          ))}
-          <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn--sm" onClick={close}>
-            Get a Quote
-          </Link>
-        </nav>
-        <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
+          </nav>
+          <button className={`burger${open ? ' open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+      {open && <button className="menu-backdrop" aria-label="Close menu" onClick={close} />}
+    </>
   )
 }

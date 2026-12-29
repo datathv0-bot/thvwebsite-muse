@@ -1,17 +1,17 @@
 import { createContext, useContext } from 'react'
-import { DEFAULT_RATES, formatPrice } from '../utils/currency'
+import { formatRegionalPrice, priceForRegion, REGIONS } from '../utils/currency'
 
 export const CurrencyContext = createContext({
-  currency: 'USD',
-  detectedCurrency: 'USD',
+  region: 'US',
   countryCode: 'US',
-  countryName: null,
-  rates: DEFAULT_RATES,
-  isLiveRate: false,
+  currency: 'USD',
   loading: false,
-  setCurrency: () => {},
-  formatFromUsd: (amount) => formatPrice(amount, 'USD', DEFAULT_RATES),
+  setCountry: () => {},
+  priceFor: (key) => priceForRegion('US', key),
+  formatFromUsd: (amount) => formatRegionalPrice('US', amount),
 })
+
+export { REGIONS }
 
 export function useCurrency() {
   return useContext(CurrencyContext)

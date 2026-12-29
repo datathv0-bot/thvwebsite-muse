@@ -1,6 +1,7 @@
 import Reveal from '../Reveal'
 import SectionHead from '../SectionHead'
 import { INDUSTRIES } from '../../data/site'
+import Icon from '../Icon'
 
 export default function Industries() {
   return (
@@ -9,7 +10,7 @@ export default function Industries() {
         <SectionHead eyebrow="Industries" title="Experience across sectors" />
         <Reveal className="chips">
           {INDUSTRIES.map((i) => (
-            <span key={i}>{i}</span>
+            <span key={i.label}><Icon name={i.icon} size={16} /> {i.label}</span>
           ))}
         </Reveal>
       </div>

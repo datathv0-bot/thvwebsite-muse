@@ -8,6 +8,7 @@ import PricingPage from './pages/PricingPage'
 import Audit from './pages/Audit'
 import CaseStudyDebtEase from './pages/CaseStudyDebtEase'
 import ServiceDetail from './pages/ServiceDetail'
+import CountryPage from './pages/CountryPage'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -21,6 +22,9 @@ export default function App() {
         <Route path="blogs/:slug" element={<BlogPost />} />
         <Route path="blog" element={<Navigate to="/blogs" replace />} />
         <Route path="services/:slug" element={<ServiceDetail />} />
+        <Route path="usa" element={<CountryPage code="usa" />} />
+        <Route path="uk" element={<CountryPage code="uk" />} />
+        <Route path="india" element={<CountryPage code="india" />} />
         <Route path="case-studies/debtease-relief" element={<CaseStudyDebtEase />} />
         <Route path="terms" element={<LegalPage slug="terms" />} />
         <Route path="privacy" element={<LegalPage slug="privacy" />} />

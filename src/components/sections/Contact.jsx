@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Reveal from '../Reveal'
 import { CONTACT, SERVICE_OPTIONS } from '../../data/site'
+import Icon from '../Icon'
 import { useCurrency } from '../../hooks/useCurrency'
 import { sendLead } from '../../utils/leadForm'
 
@@ -19,6 +20,7 @@ export default function Contact() {
   const [note, setNote] = useState(null)
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
+  const [errors, setErrors] = useState({})
 
   const budgetOptions = useMemo(
     () => [
@@ -30,12 +32,18 @@ export default function Contact() {
     [formatFromUsd],
   )
 
-  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const onChange = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setErrors((prev) => ({ ...prev, [e.target.name]: undefined })) }
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    if (!form.name.trim() || !/\S+@\S+\.\S+/.test(form.email) || !form.phone.trim() || !form.msg.trim()) {
-      setNote({ ok: false, text: 'Please fill in your name, valid email, phone number, and project details.' })
+    const nextErrors = {}
+    if (!form.name.trim()) nextErrors.name = 'Please enter your name.'
+    if (!/\S+@\S+\.\S+/.test(form.email)) nextErrors.email = 'Please enter a valid email address.'
+    if (!form.phone.trim()) nextErrors.phone = 'Please enter your phone / WhatsApp number.'
+    if (!form.msg.trim()) nextErrors.msg = 'Please tell us about your project.'
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length) {
+      setNote({ ok: false, text: 'Please fix the highlighted fields.' })
       return
     }
     const budgetLabel = budgetOptions.find((b) => b.value === form.budget)?.label || form.budget
@@ -66,15 +74,15 @@ export default function Contact() {
 
   return (
     <section className="section" id="contact">
-      <div className="container grid2">
+      <div className="container grid2 contact-grid">
         <Reveal>
           <span className="eyebrow">Contact</span>
           <h2>Let's talk about your project</h2>
           <p>Fill in the form and our team will get back to you shortly.</p>
           <ul className="contact">
-            <li>📧 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li>📞 <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-            <li>📍 {CONTACT.address}</li>
+            <li><Icon name="mail" size={16} /> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><Icon name="call" size={16} /> <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+            <li><Icon name="pin" size={16} /> {CONTACT.address}</li>
           </ul>
         </Reveal>
         <Reveal as="form" className="form" onSubmit={onSubmit} noValidate>
@@ -91,35 +99,47 @@ export default function Contact() {
           ) : (
             <>
               <div className="row">
-                <label>Name
-                  <input name="name" value={form.name} onChange={onChange} placeholder="Your full name" required />
-                </label>
-                <label>Email
-                  <input type="email" name="email" value={form.email} onChange={onChange} placeholder="you@company.com" required />
-                </label>
+                <div className="form-field">
+                  <label htmlFor="contact-name">Name *
+                    <input id="contact-name" name="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'contact-name-error' : undefined} value={form.name} onChange={onChange} placeholder="Your full name" required />
+                  </label>
+                  {errors.name && <span className="field-error" id="contact-name-error" role="alert">{errors.name}</span>}
+                </div>
+                <div className="form-field">
+                  <label htmlFor="contact-email">Email *
+                    <input id="contact-email" type="email" name="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'contact-email-error' : undefined} value={form.email} onChange={onChange} placeholder="you@company.com" required />
+                  </label>
+                  {errors.email && <span className="field-error" id="contact-email-error" role="alert">{errors.email}</span>}
+                </div>
               </div>
               <div className="row">
-                <label>Phone / WhatsApp
-                  <input type="tel" name="phone" value={form.phone} onChange={onChange} placeholder="+1 (555) 123-4567" required />
-                </label>
-                <label>Estimated Budget ({currency})
-                  <select name="budget" value={form.budget} onChange={onChange}>
+                <div className="form-field">
+                  <label htmlFor="contact-phone">Phone / WhatsApp *
+                    <input id="contact-phone" type="tel" name="phone" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'contact-phone-error' : undefined} value={form.phone} onChange={onChange} placeholder="+1 (555) 123-4567" required />
+                  </label>
+                  {errors.phone && <span className="field-error" id="contact-phone-error" role="alert">{errors.phone}</span>}
+                </div>
+                <label htmlFor="contact-budget">Estimated Budget ({currency})
+                  <select id="contact-budget" name="budget" value={form.budget} onChange={onChange}>
                     {budgetOptions.map((b) => (
                       <option key={b.value} value={b.value}>{b.label}</option>
                     ))}
                   </select>
                 </label>
               </div>
-              <label>Service
-                <select name="service" value={form.service} onChange={onChange}>
+              <label htmlFor="contact-service">Service
+                <select id="contact-service" name="service" value={form.service} onChange={onChange}>
                   {SERVICE_OPTIONS.map((o) => (
                     <option key={o}>{o}</option>
                   ))}
                 </select>
               </label>
-              <label>Project details
-                <textarea name="msg" rows="4" value={form.msg} onChange={onChange} placeholder="Tell us about your business, website URL, and goals..." required />
-              </label>
+              <div className="form-field">
+                <label htmlFor="contact-msg">Project details *
+                  <textarea id="contact-msg" name="msg" aria-invalid={Boolean(errors.msg)} aria-describedby={errors.msg ? 'contact-msg-error' : undefined} rows="4" value={form.msg} onChange={onChange} placeholder="Tell us about your business, website URL, and goals..." required />
+                </label>
+                {errors.msg && <span className="field-error" id="contact-msg-error" role="alert">{errors.msg}</span>}
+              </div>
               <button className="btn" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send Message'}</button>
               <p className="note" style={{ color: note?.ok ? '#4ade80' : '#f87171' }} role="status">{note?.text}</p>
             </>

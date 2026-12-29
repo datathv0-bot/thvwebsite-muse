@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
+import Icon from '../components/Icon'
 import Reveal from '../components/Reveal'
 import usePageTitle from '../hooks/usePageTitle'
 import { BLOGS } from '../data/blogs'
 
 export default function Blog() {
-  usePageTitle('Blog – THV Technologies')
+  usePageTitle('Blog | THV Technologies')
 
   return (
     <main className="blog-page">
@@ -30,7 +31,7 @@ export default function Blog() {
                 key={post.slug}
               >
                 <div className="blog-card__top">
-                  <div className="ico blog-card__ico" aria-hidden="true">{post.icon}</div>
+                  <div className="ico blog-card__ico" aria-hidden="true"><Icon name={post.icon} /></div>
                   <span className="blog-card__cat">{post.category}</span>
                 </div>
                 <h2>{post.title}</h2>

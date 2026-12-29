@@ -23,7 +23,7 @@
 .svc-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .svc-highlight{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px}
 .svc-highlight small{display:block;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.svc-highlight strong{font-family:"Space Grotesk",Inter,sans-serif;font-size:1.2rem;color:var(--tx)}
+.svc-highlight strong{font-family:"Space Grotesk",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1.2rem;color:var(--tx)}
 
 .svc-split{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
 .svc-panel__sub{color:var(--mute);max-width:560px}

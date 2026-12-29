@@ -1,83 +1,54 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CurrencyContext } from '../hooks/useCurrency'
-import {
-  DEFAULT_RATES,
-  fetchGeoInfo,
-  fetchUsdRates,
-  formatPrice,
-  resolveCurrencyFromCountry,
-} from '../utils/currency'
+import { fetchGeoInfo, formatRegionalPrice, priceForRegion, REGIONS, resolveRegion } from '../utils/currency'
+
+const STORAGE_KEY = 'thv-country'
+
+function storedRegion() {
+  try {
+    const v = window.localStorage.getItem(STORAGE_KEY)
+    return v && REGIONS[v] ? v : null
+  } catch {
+    return null
+  }
+}
 
 export function CurrencyProvider({ children }) {
-  const [rates, setRates] = useState(DEFAULT_RATES)
-  const [isLiveRate, setIsLiveRate] = useState(false)
-  const [countryCode, setCountryCode] = useState('US')
-  const [countryName, setCountryName] = useState(null)
-  const [detectedCurrency, setDetectedCurrency] = useState('USD')
-  const [currency, setCurrencyState] = useState('USD')
-  const manualOverrideRef = useRef(false)
-  const [loading, setLoading] = useState(true)
+  const [region, setRegion] = useState(() => storedRegion() || 'US')
+  const [loading, setLoading] = useState(() => !storedRegion())
+  const manualRef = useRef(Boolean(storedRegion()))
 
   useEffect(() => {
+    if (manualRef.current) return
     const controller = new AbortController()
     let active = true
-
-    Promise.all([fetchGeoInfo(controller.signal), fetchUsdRates(controller.signal)]).then(
-      ([geo, fx]) => {
-        if (!active) return
-        setRates(fx.rates)
-        setIsLiveRate(fx.isLive)
-        setCountryCode(geo.countryCode)
-        setCountryName(geo.countryName)
-        const resolved = resolveCurrencyFromCountry(geo.countryCode, geo.apiCurrency, fx.rates)
-        setDetectedCurrency(resolved)
-        if (!manualOverrideRef.current) {
-          setCurrencyState(resolved)
-        }
-        setLoading(false)
-      },
-    )
-
-    return () => {
-      active = false
-      controller.abort()
-    }
+    fetchGeoInfo(controller.signal).then((geo) => {
+      if (!active) return
+      if (!manualRef.current) setRegion(resolveRegion(geo.countryCode))
+      setLoading(false)
+    })
+    return () => { active = false; controller.abort() }
   }, [])
 
-  const setCurrency = useCallback((nextCode) => {
-    manualOverrideRef.current = true
-    setCurrencyState(nextCode)
+  const setCountry = useCallback((code) => {
+    const next = resolveRegion(code)
+    manualRef.current = true
+    setRegion(next)
+    try { window.localStorage.setItem(STORAGE_KEY, next) } catch { /* ignore */ }
   }, [])
 
-  const formatFromUsd = useCallback(
-    (usdAmount) => formatPrice(usdAmount, currency, rates),
-    [currency, rates],
-  )
+  const priceFor = useCallback((key) => priceForRegion(region, key), [region])
+  const formatFromUsd = useCallback((amount) => formatRegionalPrice(region, amount), [region])
 
-  const value = useMemo(
-    () => ({
-      currency,
-      detectedCurrency,
-      countryCode,
-      countryName,
-      rates,
-      isLiveRate,
-      loading,
-      setCurrency,
-      formatFromUsd,
-    }),
-    [
-      currency,
-      detectedCurrency,
-      countryCode,
-      countryName,
-      rates,
-      isLiveRate,
-      loading,
-      setCurrency,
-      formatFromUsd,
-    ],
-  )
+  const value = useMemo(() => ({
+    region,
+    countryCode: region,
+    currency: REGIONS[region].currency,
+    loading,
+    setCountry,
+    priceFor,
+    formatFromUsd,
+  }), [region, loading, setCountry, priceFor, formatFromUsd])
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
 }

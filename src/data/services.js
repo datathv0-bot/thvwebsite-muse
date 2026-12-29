@@ -1,7 +1,7 @@
 export const SERVICE_DETAILS = {
   'website-design': {
     slug: 'website-design',
-    icon: '✨',
+    icon: 'sparkles',
     title: 'Website Design',
     eyebrow: 'Website Design',
     tagline: 'Conversion-focused websites designed to turn local visitors into calls and bookings.',
@@ -84,7 +84,7 @@ export const SERVICE_DETAILS = {
 
   'local-seo': {
     slug: 'local-seo',
-    icon: '📍',
+    icon: 'pin',
     title: 'Local SEO Services',
     eyebrow: 'Local SEO Services',
     tagline: 'Rank higher in Google Maps 3-Pack and capture ready-to-buy local customers.',
@@ -167,7 +167,7 @@ export const SERVICE_DETAILS = {
 
   'website-development': {
     slug: 'website-development',
-    icon: '🌐',
+    icon: 'globe',
     title: 'Website Development',
     eyebrow: 'Website Development',
     tagline: 'Fast, conversion-focused websites built to turn visitors into customers.',
@@ -250,7 +250,7 @@ export const SERVICE_DETAILS = {
 
   'web-app-development': {
     slug: 'web-app-development',
-    icon: '💻',
+    icon: 'code',
     title: 'Web App Development',
     eyebrow: 'Web App Development',
     tagline: 'Custom SaaS platforms, dashboards, and internal tools built to scale.',
@@ -333,7 +333,7 @@ export const SERVICE_DETAILS = {
 
   'mobile-app-development': {
     slug: 'mobile-app-development',
-    icon: '📱',
+    icon: 'phone',
     title: 'Mobile App Development',
     eyebrow: 'Mobile App Development',
     tagline: 'Smooth, reliable iOS and Android apps designed for everyday use.',
@@ -416,7 +416,7 @@ export const SERVICE_DETAILS = {
 
   'ui-ux-design': {
     slug: 'ui-ux-design',
-    icon: '🎨',
+    icon: 'palette',
     title: 'UI/UX Design',
     eyebrow: 'UI/UX Design',
     tagline: 'Research-led interfaces that look effortless and guide users to act.',
@@ -499,7 +499,7 @@ export const SERVICE_DETAILS = {
 
   'digital-marketing': {
     slug: 'digital-marketing',
-    icon: '📈',
+    icon: 'chart',
     title: 'Digital Marketing',
     eyebrow: 'Digital Marketing',
     tagline: 'SEO, paid ads, and content built to bring qualified leads — not just clicks.',
@@ -582,7 +582,7 @@ export const SERVICE_DETAILS = {
 
   'ai-custom-software': {
     slug: 'ai-custom-software',
-    icon: '🧠',
+    icon: 'cpu',
     title: 'AI & Custom Software',
     eyebrow: 'AI & Custom Software',
     tagline: 'Practical AI features, workflow automation, and tailored API integrations.',
@@ -665,7 +665,7 @@ export const SERVICE_DETAILS = {
 
   'branding-graphics': {
     slug: 'branding-graphics',
-    icon: '🖌️',
+    icon: 'brush',
     title: 'Branding & Graphics',
     eyebrow: 'Branding & Graphics',
     tagline: 'Cohesive logos, visual identities, and marketing creatives that stand out.',
@@ -748,7 +748,7 @@ export const SERVICE_DETAILS = {
 
   'qa-support-maintenance': {
     slug: 'qa-support-maintenance',
-    icon: '🛡️',
+    icon: 'shield',
     title: 'QA, Support & Maintenance',
     eyebrow: 'QA, Support & Maintenance',
     tagline: 'Proactive testing, updates, and reliable ongoing care after launch.',
