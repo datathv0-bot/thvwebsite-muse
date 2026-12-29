@@ -3,6 +3,8 @@
 // the *.workers.dev preview out of search indexes.
 const KNOWN_ROUTES = new Set([
   '/', '/pricing', '/audit', '/blogs', '/usa', '/uk', '/india',
+  '/dental-marketing-india', '/local-seo-india', '/website-design-india',
+  '/google-business-profile-optimisation-india', '/home-services-marketing-india',
   '/case-studies/debtease-relief', '/terms', '/privacy', '/refund', '/cookies', '/disclaimer',
   '/services/website-design', '/services/local-seo', '/services/website-development',
   '/services/web-app-development', '/services/mobile-app-development', '/services/ui-ux-design',

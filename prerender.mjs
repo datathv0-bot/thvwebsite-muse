@@ -7,6 +7,7 @@ import { BLOGS } from './src/data/blogs.js'
 import { legalPages } from './src/data/legal.js'
 import { SERVICE_DETAILS } from './src/data/services.js'
 import { COUNTRIES } from './src/data/countries.js'
+import { INDIA_PAGE_LIST } from './src/data/indiaPages.js'
 
 const SITE = 'https://thvtechnologies.com'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -29,6 +30,7 @@ const routes = [
     desc: 'How THV Technologies built the DebtEase Relief website for a US audience: structure, trust sections and conversion-focused pages.',
     h1: 'DebtEase Relief Case Study' },
   ...Object.values(COUNTRIES).map((c) => ({ path: c.path, title: c.title, desc: c.desc, h1: c.h1, country: c })),
+  ...INDIA_PAGE_LIST.map((p) => ({ path: p.path, title: p.title, desc: clip(p.desc), h1: p.h1, indiaPage: p })),
   ...Object.values(SERVICE_DETAILS).map((s) => ({
     path: `/services/${s.slug}`,
     title: s.title.includes('Services') ? `${s.title} | THV Technologies` : `${s.title} Services | THV Technologies`,
@@ -72,6 +74,13 @@ for (const r of routes) {
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.country.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ]).replace(/</g, '\\u003c')
     html = html.replace('</head>', `${alternates}<script type="application/ld+json">${schema}</script></head>`)
+  }
+  if (r.indiaPage) {
+    const schema = JSON.stringify([
+      { '@context': 'https://schema.org', '@type': 'Service', name: r.indiaPage.h1, description: r.indiaPage.desc, url, areaServed: 'India', provider: { '@type': 'Organization', name: 'THV Technologies', email: 'admin@thvtechnologies.com' } },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.indiaPage.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ]).replace(/</g, '\\u003c')
+    html = html.replace('</head>', `<script type="application/ld+json">${schema}</script></head>`)
   }
   const out = r.path === '/' ? 'dist/index.html' : join('dist', r.path.slice(1), 'index.html')
   mkdirSync(dirname(out), { recursive: true })

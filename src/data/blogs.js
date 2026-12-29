@@ -13,7 +13,7 @@ export const BLOGS = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "If you run a home service business in the USA, then there's no way around getting a professional website. No matter whether it's plumbing, HVAC, roofing, cleaning or electrical services, nowadays your clients check out your website before even making a phone call. One of the most common questions that most entrepreneurs ask themselves is: \"How much does a home service website cost in 2027?"
+        "text": "If you run a home service business in the USA, then there's no way around getting a professional website. No matter whether it's plumbing, HVAC, roofing, cleaning or electrical services, nowadays your clients check out your website before even making a phone call. One of the most common questions that most entrepreneurs ask themselves is: \"How much does a home service website cost in 2027?\""
       },
       {
         "type": "paragraph",
@@ -32,8 +32,8 @@ export const BLOGS = [
         "type": "list",
         "ordered": false,
         "items": [
-          "Number of Pages:A website with Home, About, Services, and Contact pages is cheaper than a website with many service and location pages..",
-          "Online Booking: Number of Pages: A website with Home, About, Services, and Contact pages is cheaper than a website with many service and location pages.",
+          "Number of Pages: A website with Home, About, Services, and Contact pages is cheaper than a website with many service and location pages.",
+          "Online Booking: Adding online appointment scheduling, instant quote forms, or automated reminders requires extra setup and integration work.",
           "E-commerce Features: If you offer some products or service packages through e-commerce, you would have to develop such things as payment gateways and shopping features."
         ]
       },
@@ -49,9 +49,9 @@ export const BLOGS = [
         "type": "list",
         "ordered": false,
         "items": [
-          "DIY Website Builders (500): Websites created using Wix and Squarespace are cheap, but you would have to deal with the website design, content, and setting up yourself.",
-          "Freelancers (3,000): Freelancer can create a custom website for you, but the quality of the website and the services can differ.",
-          "Professional Agencies (10,000+):Professional agencies usually offer website custom design, SEO setup, content strategy, and support."
+          "DIY Website Builders ($500): Websites created using Wix and Squarespace are cheap, but you would have to deal with the website design, content, and setting up yourself.",
+          "Freelancers ($3,000): Freelancer can create a custom website for you, but the quality of the website and the services can differ.",
+          "Professional Agencies ($10,000+): Professional agencies usually offer website custom design, SEO setup, content strategy, and support."
         ]
       },
       {
@@ -103,7 +103,7 @@ export const BLOGS = [
       },
       {
         "type": "paragraph",
-        "text": "Website creation can be relatively cheap (a couple of hundred dollars) or more costly (many thousands of dollars). Simple websites can typically be produced for between $500 and $1500. Customised business websites can cost from $2000 upwards, and sometimes significantly more. Websites which incorporate complex functionality, together with e-commerce facilities and bespoke design, can prove especially expensive – frequently costing $10,000 or more. Usually, independent professionals will charge less than established web design firms. Inaddition to the initial costs incurred when developing your site, there are further expenditures associated with hosting, domain names and on-going site management, security and updates."
+        "text": "Website creation can be relatively cheap (a couple of hundred dollars) or more costly (many thousands of dollars). Simple websites can typically be produced for between $500 and $1500. Customised business websites can cost from $2000 upwards, and sometimes significantly more. Websites which incorporate complex functionality, together with e-commerce facilities and bespoke design, can prove especially expensive – frequently costing $10,000 or more. Usually, independent professionals will charge less than established web design firms. In addition to the initial costs incurred when developing your site, there are further expenditures associated with hosting, domain names and on-going site management, security and updates."
       },
       {
         "type": "heading",
@@ -115,7 +115,7 @@ export const BLOGS = [
       },
       {
         "type": "heading",
-        "text": "What Should a 1,499 Website Include?"
+        "text": "What Should a $1,499 Website Include?"
       },
       {
         "type": "paragraph",
@@ -147,7 +147,7 @@ export const BLOGS = [
       },
       {
         "type": "paragraph",
-        "text": "For instance, if each new customer will bring you $500 in income, it will result in an extra $6,000 in annual income. Even a $1,499 website may cover its cost.lf."
+        "text": "For instance, if each new customer will bring you $500 in income, it will result in an extra $6,000 in annual income. Even a $1,499 website may cover its cost."
       },
       {
         "type": "paragraph",

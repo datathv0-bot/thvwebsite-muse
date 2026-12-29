@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { CONTACT, LEGAL_LINKS, SERVICES } from '../data/site'
+import { INDIA_PAGE_LIST } from '../data/indiaPages'
 import CountrySwitcher from './CountrySwitcher'
 import Icon from './Icon'
 
@@ -45,6 +46,10 @@ export default function Footer() {
           <h4>Legal</h4>
           {LEGAL_LINKS.map((l) => (
             <Link key={l.to} to={l.to}>{l.label}</Link>
+          ))}
+          <h4 style={{ marginTop: 24 }}>India Solutions</h4>
+          {INDIA_PAGE_LIST.map((p) => (
+            <Link key={p.slug} to={p.path}>{p.navLabel}</Link>
           ))}
         </div>
       </div>

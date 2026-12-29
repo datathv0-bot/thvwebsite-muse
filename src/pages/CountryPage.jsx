@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import Icon from '../components/Icon'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import { COUNTRIES } from '../data/countries'
+import { INDIA_PAGE_LIST } from '../data/indiaPages'
 
 export default function CountryPage({ code }) {
   const c = COUNTRIES[code]
@@ -69,7 +71,29 @@ export default function CountryPage({ code }) {
         </div>
       </section>
 
-      <section className="section">
+      {code === 'india' && (
+        <section className="section">
+          <div className="container">
+            <SectionHead
+              eyebrow="India Specialist Pages"
+              title="Dedicated solutions for clinics & local businesses"
+              text="Explore service-specific packages built for Google Maps visibility, reviews and WhatsApp enquiries across India."
+            />
+            <div className="india-included-grid">
+              {INDIA_PAGE_LIST.map((item) => (
+                <Reveal as={Link} to={item.path} className="card card--link" key={item.slug}>
+                  <div className="ico" aria-hidden="true"><Icon name={item.icon} /></div>
+                  <h3>{item.navLabel}</h3>
+                  <p>{item.pricingLine}</p>
+                  <span className="card__more">View details <span aria-hidden="true">→</span></span>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={code === 'india' ? 'section alt' : 'section'}>
         <div className="container">
           <SectionHead eyebrow="Pricing" title={`${c.name} pricing, published upfront`} text="No hidden quotes. Final scope is confirmed before work begins." />
           <div className="cards three">
@@ -84,7 +108,7 @@ export default function CountryPage({ code }) {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className={code === 'india' ? 'section' : 'section alt'}>
         <div className="container" style={{ maxWidth: 900 }}>
           <SectionHead eyebrow="Cities" title={`Areas we focus on in ${c.name}`} text={c.cityText} />
           <div className="tags">{c.cities.map((city) => <i key={city}>{city}</i>)}</div>
@@ -95,7 +119,7 @@ export default function CountryPage({ code }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className={code === 'india' ? 'section alt' : 'section'}>
         <div className="container" style={{ maxWidth: 820 }}>
           <SectionHead eyebrow="FAQ" title={`Questions from ${c.name} businesses`} />
           {c.faqs.map(([q, a]) => (

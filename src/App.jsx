@@ -9,7 +9,9 @@ import Audit from './pages/Audit'
 import CaseStudyDebtEase from './pages/CaseStudyDebtEase'
 import ServiceDetail from './pages/ServiceDetail'
 import CountryPage from './pages/CountryPage'
+import IndiaLandingPage from './pages/IndiaLandingPage'
 import NotFound from './pages/NotFound'
+import { INDIA_PAGE_LIST } from './data/indiaPages'
 
 export default function App() {
   return (
@@ -25,6 +27,9 @@ export default function App() {
         <Route path="usa" element={<CountryPage code="usa" />} />
         <Route path="uk" element={<CountryPage code="uk" />} />
         <Route path="india" element={<CountryPage code="india" />} />
+        {INDIA_PAGE_LIST.map((p) => (
+          <Route key={p.slug} path={p.slug} element={<IndiaLandingPage slug={p.slug} />} />
+        ))}
         <Route path="case-studies/debtease-relief" element={<CaseStudyDebtEase />} />
         <Route path="terms" element={<LegalPage slug="terms" />} />
         <Route path="privacy" element={<LegalPage slug="privacy" />} />
