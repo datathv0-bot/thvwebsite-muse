@@ -67,22 +67,22 @@ for (const r of routes) {
     .replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/, `<meta property="og:title" content="${esc(r.title)}" />`)
     .replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/, `<meta property="og:description" content="${esc(r.desc)}" />`)
     .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/, `<meta property="og:url" content="${safeUrl}" />`)
-    .replace('<div id="root"></div>', `<div id="root"><h1>${esc(r.h1)}</h1><p>${esc(r.desc)}</p></div>`)
+    .replace('<div id="root"></div>', `<div id="root"><noscript><div style="padding:120px 20px;max-width:760px;margin:0 auto"><h1>${esc(r.h1)}</h1><p>${esc(r.desc)}</p></div></noscript></div>`)
   if (r.country) {
     const alternates = [...Object.values(COUNTRIES), { hreflang: 'x-default', path: '/' }]
-      .map((x) => `<link rel="alternate" hreflang="${esc(x.hreflang)}" href="${esc(SITE + x.path)}" />`).join('')
+      .map((x) => `<link rel="alternate" data-country-hreflang="true" hreflang="${esc(x.hreflang)}" href="${esc(SITE + x.path)}" />`).join('')
     const schema = JSON.stringify([
       { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'THV Technologies', url, areaServed: r.country.name, email: 'admin@thvtechnologies.com' },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.country.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ]).replace(/</g, '\\u003c')
-    html = html.replace('</head>', `${alternates}<script type="application/ld+json">${schema}</script></head>`)
+    html = html.replace('</head>', `${alternates}<script type="application/ld+json" data-country-schema="true">${schema}</script></head>`)
   }
   if (r.indiaPage) {
     const schema = JSON.stringify([
       { '@context': 'https://schema.org', '@type': 'Service', name: r.indiaPage.h1, description: r.indiaPage.desc, url, areaServed: 'India', provider: { '@type': 'Organization', name: 'THV Technologies', email: 'admin@thvtechnologies.com' } },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.indiaPage.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ]).replace(/</g, '\\u003c')
-    html = html.replace('</head>', `<script type="application/ld+json">${schema}</script></head>`)
+    html = html.replace('</head>', `<script type="application/ld+json" data-india-schema="true">${schema}</script></head>`)
   }
   if (r.marketPage) {
     const schema = JSON.stringify([
