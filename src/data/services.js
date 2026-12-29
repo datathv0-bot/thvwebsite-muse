@@ -50,7 +50,7 @@ export const SERVICE_DETAILS = {
       'Plumbing, HVAC, roofing, electrical, and home-service companies',
       'Dental practices, med spas, and local healthcare clinics',
       'Small businesses upgrading from a Facebook Page or dated template',
-      'Growing teams needing a clear $799–$1,499+ conversion website',
+      'Growing teams needing a clear $299 starting – $999 starting conversion website',
     ],
     techStack: ['Figma', 'React', 'Next.js', 'Vite', 'WordPress', 'Tailwind CSS', 'GA4', 'Schema Markup'],
     process: [
@@ -74,7 +74,7 @@ export const SERVICE_DETAILS = {
       },
       {
         q: 'What does a small-business website design cost?',
-        a: 'Starter 5-page sites begin at $799 and Growth packages with service-area pages and booking integrations are $1,499. See our Pricing page for full details.',
+        a: 'Starter websites are $299 starting and Growth websites are $999 starting. All published prices are starting prices; the final quote is confirmed in writing after scope discussion.',
       },
     ],
     ctaTitle: 'Want a website designed to bring in more calls?',

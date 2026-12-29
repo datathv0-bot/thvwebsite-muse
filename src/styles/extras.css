@@ -53,6 +53,11 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#f87171}
 .menu a,.logo,.nav .btn--sm{white-space:nowrap}
 .india-included-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
 .india-included-grid .card{flex:1 1 300px;max-width:370px}
+.foot-regions{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:28px;margin-top:36px;border-top:1px solid var(--line)}
+.foot-regions h4{margin-bottom:10px;font-size:.95rem}
+.foot-regions__links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot-regions__links a{color:var(--mute);font-size:.9rem}
+.foot-regions__links a:hover{color:var(--p2)}
 @media(max-width:1200px){.services-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1080px){.menu{gap:18px;font-size:.9rem}}
 @media(max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr)}}
@@ -62,7 +67,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#f87171}
   .menu.open{transform:none}
 }
 @media(max-width:720px){
-  .services-grid,.works{grid-template-columns:1fr}
+  .services-grid,.works,.foot-regions{grid-template-columns:1fr}
   .india-included-grid .card{max-width:none;flex-basis:100%}
   .f3{display:none}
   .footer{padding-bottom:110px}

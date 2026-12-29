@@ -5,167 +5,93 @@ export const CONTACT_EMAIL = 'admin@thvtechnologies.com'
 export const legalPages = {
   "terms": {
     "title": "Terms & Conditions",
-    "intro": "These Terms govern your use of the THV Technologies website and the software development, design and digital marketing services we provide. By using our site or engaging us, you agree to them.",
+    "updated": "29 December 2026",
+    "intro": "These Terms & Conditions govern the website, design, SEO, advertising management and related services provided by THV Technologies LLP. By using thvtechnologies.com or engaging our services, you agree to these Terms.",
     "sections": [
       {
-        "heading": "Definitions",
+        "heading": "Starting Prices & Written Quotes",
         "blocks": [
           {
-            "p": "“THV”, “we”, “us” means THV Technologies. “Client” or “you” means the person or entity using our website or purchasing our services. “Services” means website, web app, mobile app, UI/UX design, digital marketing and related work. “Deliverables” means the work product we provide to you."
+            "p": "All prices published on this website are starting prices only. The final quote for any project or monthly plan is confirmed in writing after a scope discussion and may be higher depending on features, page count, integrations, locations or custom requirements."
           }
         ]
       },
       {
-        "heading": "Use of the Website",
+        "heading": "Payment Terms",
         "blocks": [
           {
-            "p": "You agree to use this website lawfully and not to:"
-          },
-          {
             "ul": [
-              "attempt unauthorised access to our systems or data",
-              "introduce malware or disrupt the site",
-              "scrape, copy or resell our content without permission",
-              "submit false or misleading information"
+              "For one-time projects (such as website builds), 50% advance payment is required to start work and the remaining 50% is due on delivery or launch.",
+              "Monthly plans (such as Local SEO, Website care, Growth retainers and Ads management) are billed and paid in advance before each billing cycle begins.",
+              "Work may be paused and delivery withheld if any payment is delayed."
             ]
           }
         ]
       },
       {
-        "heading": "Services & Project Scope",
+        "heading": "Domain Registration & Ownership",
         "blocks": [
           {
-            "p": "Each project is defined by a written proposal, quotation or statement of work (SOW) that sets out scope, features, timeline, milestones and fees. Work outside the agreed scope is treated as a change request and may change price and timeline. Estimates are good-faith projections, not guarantees."
+            "p": "Domain cost is separate and is not included in any package. The domain is registered in THV Technologies’ name and ownership is transferred to the client after full payment is received."
           }
         ]
       },
       {
-        "heading": "Client Responsibilities",
+        "heading": "No Guarantee of Rankings, Leads or Sales",
         "blocks": [
           {
-            "p": "To deliver on time you agree to:"
+            "p": "THV Technologies makes no guarantee of Google rankings, website traffic, leads, phone calls or sales. SEO and paid advertising results depend on factors outside our control, including market demand, local competition, search-engine algorithms and advertising budget."
+          }
+        ]
+      },
+      {
+        "heading": "Advertising Budget",
+        "blocks": [
+          {
+            "p": "Advertising budget (media spend) is separate from our management fees and is paid by the client directly to the relevant advertising platform (such as Google Ads or Meta Ads)."
+          }
+        ]
+      },
+      {
+        "heading": "Revisions",
+        "blocks": [
+          {
+            "p": "Two (2) revision rounds are included per deliverable as part of the agreed scope. Additional revisions, new feature requests or changes outside the confirmed scope are quoted separately."
+          }
+        ]
+      },
+      {
+        "heading": "Timelines & Client Dependencies",
+        "blocks": [
+          {
+            "p": "Project timelines are good-faith estimates and depend on the client providing required content, images, account access, feedback and approvals on time. Delays in client inputs will extend delivery dates accordingly."
+          }
+        ]
+      },
+      {
+        "heading": "Content Ownership, Files & Portfolio",
+        "blocks": [
+          {
+            "p": "The client retains ownership of the website content they provide and, after full payment, owns the delivered website files. THV Technologies may display completed work in its portfolio or marketing materials only with the client’s permission."
+          }
+        ]
+      },
+      {
+        "heading": "Monthly Plan Cancellation & Refunds",
+        "blocks": [
+          {
+            "p": "Either party may end a monthly plan by giving written notice before the start of the next billing cycle. Fees already paid for work performed or the active billing period are non-refundable."
+          }
+        ]
+      },
+      {
+        "heading": "Geographic Scope & Contact Details",
+        "blocks": [
+          {
+            "p": "These Terms apply to clients in India, the United States, the United Kingdom and all other countries."
           },
           {
-            "ul": [
-              "provide content, branding, access credentials and decisions promptly",
-              "review deliverables and give consolidated feedback within the agreed review period",
-              "ensure that all materials you supply do not infringe any third-party rights",
-              "appoint one point of contact authorised to approve work"
-            ]
-          },
-          {
-            "p": "Delays caused by late client input may extend timelines and could affect costs."
-          }
-        ]
-      },
-      {
-        "heading": "Fees & Payment",
-        "blocks": [
-          {
-            "ul": [
-              "Fees, milestones and payment schedule are stated in the proposal or SOW. For US and international clients, quotes and invoices are issued in USD; domestic Indian clients are billed in INR.",
-              "Unless agreed otherwise, a 50% advance is required before work starts, with the remaining 50% due upon launch approval or agreed milestones.",
-              "Invoices are due within 7 days of issue unless stated otherwise and may be paid via international wire, ACH, or approved card/payment links.",
-              "Late payments may attract interest at 1.5% per month and we may pause work or withhold deliverables until dues are cleared.",
-              "Eligible export-of-services invoices to clients outside India are zero-rated under Indian GST (subject to applicable export documentation/LUT). Domestic Indian invoices include applicable GST. Fees exclude third-party licences, hosting, domains, app-store fees, bank transfer fees, and paid advertising spend unless explicitly included."
-            ]
-          }
-        ]
-      },
-      {
-        "heading": "Intellectual Property",
-        "blocks": [
-          {
-            "p": "On full payment, ownership of the custom Deliverables created specifically for you transfers to you. Until full payment, we retain all rights and you receive only a limited licence to review them."
-          },
-          {
-            "p": "We retain ownership of our pre-existing tools, libraries, frameworks, templates and know-how, and grant you a non-exclusive, perpetual licence to use them as part of the Deliverables. Open-source and third-party components remain under their own licences."
-          },
-          {
-            "p": "We may display non-confidential details of the project in our portfolio and marketing unless you request otherwise in writing."
-          }
-        ]
-      },
-      {
-        "heading": "Confidentiality",
-        "blocks": [
-          {
-            "p": "Each party will keep the other’s non-public business, technical and financial information confidential and use it only for the project. This does not apply to information that is public, independently developed, or required to be disclosed by law. This obligation survives for 3 years after the project ends."
-          }
-        ]
-      },
-      {
-        "heading": "Testing, Acceptance & Warranty",
-        "blocks": [
-          {
-            "p": "We test Deliverables before handover. You have 7 days after delivery to report defects against the agreed scope; we will fix valid defects free of charge. Deliverables not rejected in writing within this period are deemed accepted."
-          },
-          {
-            "p": "After the free support period stated in your proposal, maintenance and enhancements are chargeable. Except as stated, Services are provided “as is” without warranties of uninterrupted or error-free operation."
-          }
-        ]
-      },
-      {
-        "heading": "Third-Party Services",
-        "blocks": [
-          {
-            "p": "Projects may rely on third-party services (hosting, payment gateways, APIs, app stores, ad platforms). We are not responsible for their availability, pricing changes, policy changes or approvals/rejections (such as app-store review)."
-          }
-        ]
-      },
-      {
-        "heading": "Digital Marketing Services",
-        "blocks": [
-          {
-            "p": "Marketing results (rankings, traffic, leads, sales) depend on factors outside our control, including search-engine algorithms and market conditions. We do not guarantee specific rankings or revenue outcomes."
-          }
-        ]
-      },
-      {
-        "heading": "Limitation of Liability",
-        "blocks": [
-          {
-            "p": "To the fullest extent permitted by law, THV is not liable for indirect, incidental, special or consequential losses, including loss of profit, revenue, data or goodwill. Our total liability for any claim is limited to the fees you paid for the specific Service giving rise to the claim in the 3 months preceding it."
-          }
-        ]
-      },
-      {
-        "heading": "Indemnity",
-        "blocks": [
-          {
-            "p": "You agree to indemnify THV against claims arising from materials you supply, your breach of these Terms, or your unlawful use of the Deliverables."
-          }
-        ]
-      },
-      {
-        "heading": "Termination",
-        "blocks": [
-          {
-            "p": "Either party may terminate with 15 days’ written notice, or immediately for material breach not remedied within 7 days. On termination you must pay for work completed and expenses incurred up to the termination date. Advance payments are handled per our <a href=\"/refund\">Refund &amp; Cancellation Policy</a>."
-          }
-        ]
-      },
-      {
-        "heading": "Force Majeure",
-        "blocks": [
-          {
-            "p": "Neither party is liable for delay or failure caused by events beyond reasonable control, such as natural disasters, war, strikes, pandemics, government action, internet or utility failures."
-          }
-        ]
-      },
-      {
-        "heading": "Governing Law & Disputes",
-        "blocks": [
-          {
-            "p": "These Terms are governed by the laws of India. We will first try to resolve disputes by good-faith negotiation. Unresolved disputes are subject to the exclusive jurisdiction of the courts at our registered office location."
-          }
-        ]
-      },
-      {
-        "heading": "Changes to These Terms",
-        "blocks": [
-          {
-            "p": "We may update these Terms from time to time. The “Last updated” date shows the latest version; continued use of our site or services means you accept the changes."
+            "p": "<b>THV Technologies LLP</b><br />New Delhi, India<br />Email: <a href=\"mailto:admin@thvtechnologies.com\">admin@thvtechnologies.com</a>"
           }
         ]
       }

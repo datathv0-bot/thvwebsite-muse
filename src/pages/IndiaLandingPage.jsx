@@ -148,15 +148,14 @@ export default function IndiaLandingPage({ slug }) {
                 <p
                   className="price"
                   style={{
-                    fontSize: '2rem',
+                    fontSize: '1.75rem',
                     fontWeight: 700,
                     margin: '8px 0 4px',
                     fontFamily: '"Space Grotesk", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
                   }}
                 >
-                  {p.prefix && <small style={{ fontSize: '.85rem', fontWeight: 500, color: 'var(--mute)', marginRight: 6 }}>{p.prefix}</small>}
-                  {p.price}{' '}
-                  <small style={{ fontSize: '.85rem', fontWeight: 500, color: 'var(--mute)' }}>/ {p.cadence}</small>
+                  {p.price}
+                  <small style={{ fontSize: '.82rem', fontWeight: 500, color: 'var(--mute)', display: 'block', marginTop: 2 }}>{p.cadence}</small>
                 </p>
                 <p className="tagline" style={{ marginBottom: 20 }}>{p.tagline}</p>
                 <a className={`btn${p.featured ? '' : ' btn--ghost'}`} href={waHref} target="_blank" rel="noopener noreferrer">

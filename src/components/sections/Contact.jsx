@@ -3,6 +3,7 @@ import Reveal from '../Reveal'
 import { CONTACT, SERVICE_OPTIONS } from '../../data/site'
 import Icon from '../Icon'
 import { useCurrency } from '../../hooks/useCurrency'
+import { budgetOptionsForRegion } from '../../utils/currency'
 import { sendLead } from '../../utils/leadForm'
 
 const EMPTY = {
@@ -10,27 +11,19 @@ const EMPTY = {
   email: '',
   phone: '',
   service: SERVICE_OPTIONS[0],
-  budget: 'starter',
+  budget: 'unsure',
   msg: '',
 }
 
 export default function Contact() {
-  const { currency, formatFromUsd } = useCurrency()
+  const { currency, region } = useCurrency()
   const [form, setForm] = useState(EMPTY)
   const [note, setNote] = useState(null)
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
   const [errors, setErrors] = useState({})
 
-  const budgetOptions = useMemo(
-    () => [
-      { value: 'starter', label: `${formatFromUsd(799)} – Starter Website` },
-      { value: 'growth', label: `${formatFromUsd(1499)} – Growth Website + Local SEO` },
-      { value: 'custom', label: `${formatFromUsd(2500)}+ – Custom Web / App / Retainer` },
-      { value: 'unsure', label: 'Not sure yet — start with Free Audit' },
-    ],
-    [formatFromUsd],
-  )
+  const budgetOptions = useMemo(() => budgetOptionsForRegion(region), [region])
 
   const onChange = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setErrors((prev) => ({ ...prev, [e.target.name]: undefined })) }
 

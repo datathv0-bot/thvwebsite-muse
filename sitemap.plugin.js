@@ -2,6 +2,7 @@ import { BLOGS } from './src/data/blogs.js'
 import { legalPages } from './src/data/legal.js'
 import { SERVICE_DETAILS } from './src/data/services.js'
 import { INDIA_PAGE_LIST } from './src/data/indiaPages.js'
+import { MARKET_PAGE_LIST } from './src/data/marketPages.js'
 
 const SITE_URL = 'https://thvtechnologies.com'
 
@@ -17,6 +18,7 @@ const PAGES = [
   { path: '/uk', changefreq: 'monthly', priority: '0.9' },
   { path: '/india', changefreq: 'monthly', priority: '0.9' },
   ...INDIA_PAGE_LIST.map(({ path }) => ({ path, changefreq: 'monthly', priority: '0.9' })),
+  ...MARKET_PAGE_LIST.map(({ path }) => ({ path, changefreq: 'monthly', priority: '0.9' })),
   ...Object.keys(SERVICE_DETAILS).map((slug) => ({
     path: `/services/${slug}`,
     changefreq: 'monthly',

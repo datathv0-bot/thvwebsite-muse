@@ -8,6 +8,7 @@ import { legalPages } from './src/data/legal.js'
 import { SERVICE_DETAILS } from './src/data/services.js'
 import { COUNTRIES } from './src/data/countries.js'
 import { INDIA_PAGE_LIST } from './src/data/indiaPages.js'
+import { MARKET_PAGE_LIST } from './src/data/marketPages.js'
 
 const SITE = 'https://thvtechnologies.com'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -15,10 +16,10 @@ const clip = (s, n = 155) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…'
 
 const routes = [
   { path: '/', title: 'Websites & Local SEO for US Home Services | THV Technologies',
-    desc: 'THV Technologies builds custom websites and local SEO for US home-service and dental businesses. Published USD pricing from $799. Get a free audit.',
+    desc: 'THV Technologies builds custom websites and local SEO for US home-service and dental businesses. Published USD pricing from $299 starting. Get a free audit.',
     h1: 'High-converting websites & local SEO for US home-service pros, built to book more calls' },
   { path: '/pricing', title: 'Website & Local SEO Pricing (USD) | THV Technologies',
-    desc: 'Published USD pricing: websites from $799, growth websites $1,499, local SEO and care plans. No hidden quotes. Get a free audit before you decide.',
+    desc: 'Published USD starting pricing: Starter website $299 starting, Growth website $999 starting, E-commerce $1,499 starting, Local SEO $499/month starting.',
     h1: 'Simple USD Pricing for Websites & Local SEO' },
   { path: '/audit', title: 'Free Website & Local SEO Audit | THV Technologies',
     desc: 'Get a free website and local SEO audit for your home-service or dental business. See what is costing you calls on Google Maps and what to fix first.',
@@ -31,6 +32,7 @@ const routes = [
     h1: 'DebtEase Relief Case Study' },
   ...Object.values(COUNTRIES).map((c) => ({ path: c.path, title: c.title, desc: c.desc, h1: c.h1, country: c })),
   ...INDIA_PAGE_LIST.map((p) => ({ path: p.path, title: p.title, desc: clip(p.desc), h1: p.h1, indiaPage: p })),
+  ...MARKET_PAGE_LIST.map((p) => ({ path: p.path, title: p.title, desc: clip(p.desc), h1: p.h1, marketPage: p })),
   ...Object.values(SERVICE_DETAILS).map((s) => ({
     path: `/services/${s.slug}`,
     title: s.title.includes('Services') ? `${s.title} | THV Technologies` : `${s.title} Services | THV Technologies`,
@@ -81,6 +83,13 @@ for (const r of routes) {
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.indiaPage.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ]).replace(/</g, '\\u003c')
     html = html.replace('</head>', `<script type="application/ld+json">${schema}</script></head>`)
+  }
+  if (r.marketPage) {
+    const schema = JSON.stringify([
+      { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'THV Technologies', serviceType: r.marketPage.h1, description: r.marketPage.desc, url, areaServed: r.marketPage.market === 'UK' ? 'United Kingdom' : 'United States', email: 'admin@thvtechnologies.com' },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: r.marketPage.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ]).replace(/</g, '\\u003c')
+    html = html.replace('</head>', `<script type="application/ld+json" data-market-schema="true">${schema}</script></head>`)
   }
   const out = r.path === '/' ? 'dist/index.html' : join('dist', r.path.slice(1), 'index.html')
   mkdirSync(dirname(out), { recursive: true })

@@ -13,7 +13,7 @@ export default function LegalPage({ slug }) {
       <div className="container narrow">
         <span className="eyebrow">Legal</span>
         <h1>{page.title}</h1>
-        <p className="upd">Last updated: {UPDATED}</p>
+        <p className="upd">Last updated: {page.updated || UPDATED}</p>
         <p className="lead">{page.intro}</p>
 
         <nav className="toc" aria-label="Contents">

@@ -15,9 +15,10 @@ export default function PricingPage() {
           <span className="eyebrow">Transparent Client Billing</span>
           <h2>Simple milestones, full code ownership</h2>
           <p style={{ color: 'var(--mute)', margin: '12px 0 24px' }}>
-            Packages are quoted in {currency}{currency === 'USD' ? '' : ' at fixed regional pricing'} and billed via wire, ACH, bank transfer,
-            or card (50% to kick off, 50% on launch approval). You own 100% of your domain, hosting, and source code
-            from day one.
+            All published prices are starting prices in {currency}; the final quote is confirmed in writing after scope
+            discussion and may be higher. Payment is 50% advance to start work and 50% on delivery/launch (monthly plans
+            paid in advance). Domain cost is separate — ownership of the domain and delivered website files transfers
+            after full payment.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/audit" className="btn">Book Free 15-Min Audit</Link>

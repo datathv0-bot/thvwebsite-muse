@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { CONTACT, LEGAL_LINKS, SERVICES } from '../data/site'
 import { INDIA_PAGE_LIST } from '../data/indiaPages'
+import { UK_PAGES, USA_PAGES } from '../data/marketPages'
 import CountrySwitcher from './CountrySwitcher'
 import Icon from './Icon'
 
@@ -51,6 +52,24 @@ export default function Footer() {
           {INDIA_PAGE_LIST.map((p) => (
             <Link key={p.slug} to={p.path}>{p.navLabel}</Link>
           ))}
+        </div>
+      </div>
+      <div className="container foot-regions">
+        <div>
+          <h4>UK Solutions</h4>
+          <div className="foot-regions__links">
+            {UK_PAGES.map((p) => (
+              <Link key={p.slug} to={p.path}>{p.navLabel}</Link>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h4>USA Solutions</h4>
+          <div className="foot-regions__links">
+            {USA_PAGES.map((p) => (
+              <Link key={p.slug} to={p.path}>{p.navLabel}</Link>
+            ))}
+          </div>
         </div>
       </div>
       <div className="container copy">
